@@ -1,0 +1,347 @@
+<!-- 
+  INTEGRACIÓN DEL CHATBOT GREENRANK CON WORDPRESS/DIVI
+  Agrega este código en tu tema de WordPress o en el Custom Code de Divi
+-->
+
+<div id="greenrank-chatbot">
+  <!-- Botón flotante del chatbot -->
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    💬
+  </button>
+
+  <!-- Ventana del chatbot -->
+  <div id="chatbot-window" class="chatbot-window">
+    <div class="chatbot-header">
+      <h3>🌿 GreenRank Assistant</h3>
+      <button id="chatbot-close" class="chatbot-close">&times;</button>
+    </div>
+    
+    <div id="chatbot-messages" class="chatbot-messages">
+      <div class="chat-message bot">
+        ¡Hola! Soy tu asistente de GreenRank. ¿En qué puedo ayudarte hoy?
+      </div>
+    </div>
+    
+    <div class="chatbot-input-area">
+      <input 
+        type="text" 
+        id="chatbot-input" 
+        class="chatbot-input" 
+        placeholder="Escribe tu mensaje..."
+        maxlength="500"
+      >
+      <button id="chatbot-send" class="chatbot-send">
+        ➤
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Estilos del chatbot */
+  #greenrank-chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  .chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .chatbot-toggle:hover {
+    transform: scale(1.1);
+  }
+
+  .chatbot-window {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    height: 500px;
+    max-height: calc(100vh - 140px);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chatbot-window.active {
+    display: flex;
+  }
+
+  .chatbot-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chatbot-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .chatbot-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  .chatbot-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .chatbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f5f5f5;
+  }
+
+  .chat-message {
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 85%;
+    word-wrap: break-word;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .chat-message.user {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .chat-message.bot {
+    background: white;
+    color: #333;
+    border: 1px solid #e0e0e0;
+  }
+
+  .chat-message.loading {
+    background: white;
+    color: #999;
+    border: 1px solid #e0e0e0;
+  }
+
+  .chatbot-input-area {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 8px;
+  }
+
+  .chatbot-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 24px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+  }
+
+  .chatbot-input:focus {
+    border-color: #667eea;
+  }
+
+  .chatbot-send {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .chatbot-send:hover {
+    transform: scale(1.1);
+  }
+
+  .chatbot-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .chatbot-window {
+      width: calc(100vw - 40px);
+      height: calc(100vh - 140px);
+    }
+  }
+</style>
+
+<script>
+  // Configuración del backend
+  const BACKEND_URL = 'http://localhost:5000/api/chat';
+
+  // Referencias a elementos del DOM
+  const toggleBtn = document.getElementById('chatbot-toggle');
+  const closeBtn = document.getElementById('chatbot-close');
+  const chatWindow = document.getElementById('chatbot-window');
+  const messagesContainer = document.getElementById('chatbot-messages');
+  const inputField = document.getElementById('chatbot-input');
+  const sendBtn = document.getElementById('chatbot-send');
+
+  // Abrir/cerrar el chatbot
+  toggleBtn.addEventListener('click', () => {
+    chatWindow.classList.add('active');
+    inputField.focus();
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatWindow.classList.remove('active');
+  });
+
+  // Función para agregar mensajes al chat
+  function addMessage(sender, text) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `chat-message ${sender}`;
+    messageDiv.textContent = text;
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  // Función para agregar mensaje de carga
+  function addLoadingMessage() {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'chat-message loading';
+    messageDiv.id = 'loading-message';
+    messageDiv.textContent = 'Escribiendo...';
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  // Función para eliminar mensaje de carga
+  function removeLoadingMessage() {
+    const loadingMsg = document.getElementById('loading-message');
+    if (loadingMsg) {
+      loadingMsg.remove();
+    }
+  }
+
+  // Función para enviar mensaje al backend
+  async function sendMessage(message) {
+    try {
+      const response = await fetch(BACKEND_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: message,
+          timestamp: new Date().toISOString()
+        })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        return data.response;
+      } else {
+        console.error('Error del backend:', data.error);
+        return 'Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.';
+      }
+
+    } catch (error) {
+      console.error('Error de conexión:', error);
+      return 'No se pudo conectar con el servidor. Por favor, verifica que el backend esté funcionando.';
+    }
+  }
+
+  // Función para manejar el envío
+  async function handleSend() {
+    const message = inputField.value.trim();
+
+    if (!message) {
+      return;
+    }
+
+    // Deshabilitar input mientras se procesa
+    inputField.disabled = true;
+    sendBtn.disabled = true;
+
+    // Mostrar mensaje del usuario
+    addMessage('user', message);
+
+    // Limpiar input
+    inputField.value = '';
+
+    // Mostrar indicador de carga
+    addLoadingMessage();
+
+    // Enviar al backend y mostrar respuesta
+    const response = await sendMessage(message);
+    
+    // Quitar indicador de carga
+    removeLoadingMessage();
+
+    // Mostrar respuesta del bot
+    addMessage('bot', response);
+
+    // Rehabilitar input
+    inputField.disabled = false;
+    sendBtn.disabled = false;
+    inputField.focus();
+  }
+
+  // Event listeners
+  sendBtn.addEventListener('click', handleSend);
+
+  inputField.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      handleSend();
+    }
+  });
+
+  // Prevenir envío con input vacío
+  inputField.addEventListener('input', () => {
+    sendBtn.disabled = !inputField.value.trim();
+  });
+</script>

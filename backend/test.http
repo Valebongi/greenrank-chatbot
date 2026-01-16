@@ -1,0 +1,140 @@
+### Backend GreenRank - Testing con REST Client
+### Asegúrate de tener el servidor corriendo: python app.py
+
+### 1. Health Check
+GET http://localhost:5000/health
+
+###
+
+### 2. Endpoint raíz
+GET http://localhost:5000/
+
+###
+
+### 3. Chat - Mensaje básico
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Hola, ¿cómo estás?",
+  "timestamp": "2026-01-08T10:30:00.000Z"
+}
+
+###
+
+### 4. Chat - Saludo (palabra clave)
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Hola",
+  "timestamp": "2026-01-08T10:31:00.000Z"
+}
+
+###
+
+### 5. Chat - Pregunta sobre GreenRank
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "¿Qué es GreenRank?",
+  "timestamp": "2026-01-08T10:32:00.000Z"
+}
+
+###
+
+### 6. Chat - Pregunta sobre sostenibilidad
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "¿Qué es la sostenibilidad?",
+  "timestamp": "2026-01-08T10:33:00.000Z"
+}
+
+###
+
+### 7. Error - Mensaje vacío
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "",
+  "timestamp": "2026-01-08T10:34:00.000Z"
+}
+
+###
+
+### 8. Error - Sin campo message
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "timestamp": "2026-01-08T10:35:00.000Z"
+}
+
+###
+
+### 9. Error - Content-Type inválido
+POST http://localhost:5000/api/chat
+Content-Type: text/plain
+
+Esto no es JSON
+
+###
+
+### 10. Error - Mensaje muy largo (>500 caracteres)
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit extra long text here to exceed 500 characters limit",
+  "timestamp": "2026-01-08T10:36:00.000Z"
+}
+
+###
+
+### 11. Chat - Despedida
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Adiós, gracias por todo",
+  "timestamp": "2026-01-08T10:37:00.000Z"
+}
+
+###
+
+### 12. Chat - Adaptación SEO (PatchAI) - Ejemplo 1: Qhapaq Ñan
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Hola patchAI, necesito adaptar este texto a estándares globales para aumentar su visibilidad: Titulo: El Qhapaq Ñan, Texto: El Qhapaq Ñan fue una red de caminos construida por el Imperio Inca.",
+  "timestamp": "2026-01-16T10:38:00.000Z"
+}
+
+###
+
+### 13. Chat - Adaptación SEO (PatchAI) - Ejemplo 2: Inti Raymi
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Hola patchAI, necesito adaptar este texto a estándares globales para aumentar su visibilidad: Titulo: El Inti Raymi, Texto: El Inti Raymi es una celebración ancestral que honra al dios Sol.",
+  "timestamp": "2026-01-16T10:39:00.000Z"
+}
+
+###
+
+### 14. Chat - Adaptación SEO (PatchAI) - Ejemplo 3: Cosmovisión Andina
+POST http://localhost:5000/api/chat
+Content-Type: application/json
+
+{
+  "message": "Hola patchAI, necesito adaptar este texto a estándares globales para aumentar su visibilidad: Titulo: La cosmovisión andina, Texto: La cosmovisión andina se basa en la relación armoniosa entre el ser humano y la Pachamama.",
+  "timestamp": "2026-01-16T10:40:00.000Z"
+}
+
+###
