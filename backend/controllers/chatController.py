@@ -15,12 +15,36 @@ DEFAULT_RESPONSE = (
 
 # Respuestas simples basadas en palabras clave (opcional)
 KEYWORD_RESPONSES = {
+    # Saludos y básicos
     'hola': '¡Hola! 👋 Bienvenido a GreenRank. ¿En qué puedo ayudarte hoy?',
-    'ayuda': 'Estoy aquí para ayudarte. Pronto tendré inteligencia artificial para responder tus preguntas sobre sostenibilidad.',
-    'sostenibilidad': 'La sostenibilidad es muy importante. Pronto podré darte información detallada sobre este tema.',
-    'greenrank': 'GreenRank es una plataforma dedicada a promover prácticas sostenibles. ¡Gracias por tu interés!',
+    'ayuda': 'Estoy aquí para ayudarte. Puedo brindarte información sobre nuestros servicios, productos, consultoría, gestión de residuos, energía solar, precios y contacto.',
     'adios': '¡Hasta pronto! 👋 Fue un placer conversar contigo.',
-    'gracias': '¡De nada! Estoy aquí para ayudarte. 😊'
+    'gracias': '¡De nada! Estoy aquí para ayudarte. 😊',
+
+    # Servicios de GreenRank
+    'servicios': '🌱 **Nuestros Servicios:**\n\n• Consultoría en sostenibilidad empresarial\n• Gestión integral de residuos\n• Implementación de energía solar\n• Auditorías ambientales\n• Certificaciones de sostenibilidad\n• Capacitación en prácticas sustentables\n\n¿Te gustaría conocer más detalles sobre algún servicio en particular?',
+
+    'productos': '📦 **Nuestros Productos:**\n\n• Paneles solares de alta eficiencia\n• Sistemas de reciclaje inteligente\n• Contenedores ecológicos\n• Equipos de compostaje\n• Soluciones de ahorro energético\n• Productos de limpieza biodegradables\n\n¿Necesitas información específica sobre algún producto?',
+
+    'consultoria': '💼 **Consultoría Especializada:**\n\nOfrecemos asesoría profesional en:\n\n• Estrategias de sostenibilidad corporativa\n• Reducción de huella de carbono\n• Economía circular\n• Gestión ambiental ISO 14001\n• Planes de acción climática\n• Reportes de sostenibilidad\n\n¿Te gustaría agendar una consulta inicial gratuita?',
+
+    'residuos': '♻️ **Gestión de Residuos:**\n\nSoluciones integrales para:\n\n• Clasificación y separación de residuos\n• Programas de reciclaje empresarial\n• Manejo de residuos peligrosos\n• Reducción en la fuente\n• Compostaje industrial\n• Economía circular de materiales\n\n¿Qué tipo de residuos necesitas gestionar?',
+
+    'energia solar': '⚡ **Energía Solar:**\n\nImplementamos sistemas de:\n\n• Paneles solares fotovoltaicos\n• Calentadores solares de agua\n• Sistemas on-grid y off-grid\n• Monitoreo y mantenimiento\n• Financiamiento disponible\n• ROI garantizado\n\n¿Quieres calcular el ahorro para tu empresa o hogar?',
+
+    'solar': '⚡ **Energía Solar:**\n\nImplementamos sistemas de:\n\n• Paneles solares fotovoltaicos\n• Calentadores solares de agua\n• Sistemas on-grid y off-grid\n• Monitoreo y mantenimiento\n• Financiamiento disponible\n• ROI garantizado\n\n¿Quieres calcular el ahorro para tu empresa o hogar?',
+
+    'precios': '💰 **Información de Precios:**\n\nNuestras tarifas varían según:\n\n• Tipo de servicio o producto\n• Escala del proyecto\n• Duración del contrato\n• Personalización requerida\n\nPara obtener una cotización personalizada:\n📞 Contáctanos directamente\n📧 Escríbenos con los detalles de tu proyecto\n\n¿Te gustaría que un asesor se comunique contigo?',
+
+    'precio': '💰 **Información de Precios:**\n\nNuestras tarifas varían según:\n\n• Tipo de servicio o producto\n• Escala del proyecto\n• Duración del contrato\n• Personalización requerida\n\nPara obtener una cotización personalizada:\n📞 Contáctanos directamente\n📧 Escríbenos con los detalles de tu proyecto\n\n¿Te gustaría que un asesor se comunique contigo?',
+
+    'contacto': '📞 **Contacto:**\n\n¿Cómo prefieres que nos comuniquemos?\n\n📧 Email: contacto@greenrank.com\n📱 WhatsApp: +51 999 999 999\n🏢 Oficina: Lima, Perú\n⏰ Horario: Lun-Vie 9:00-18:00\n\n¿Prefieres que un asesor te contacte directamente?',
+
+    'contactar': '📞 **Contacto:**\n\n¿Cómo prefieres que nos comuniquemos?\n\n📧 Email: contacto@greenrank.com\n📱 WhatsApp: +51 999 999 999\n🏢 Oficina: Lima, Perú\n⏰ Horario: Lun-Vie 9:00-18:00\n\n¿Prefieres que un asesor te contacte directamente?',
+
+    # Temas generales
+    'sostenibilidad': '🌍 La sostenibilidad es el equilibrio entre desarrollo económico, cuidado ambiental y bienestar social. En GreenRank, ayudamos a empresas y hogares a implementar prácticas sostenibles que generen impacto positivo.',
+    'greenrank': 'GreenRank es una plataforma dedicada a promover prácticas sostenibles y soluciones ambientales. ¡Gracias por tu interés!'
 }
 
 # Respuesta predeterminada para adaptación de texto SEO
